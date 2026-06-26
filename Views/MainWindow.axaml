@@ -1,0 +1,125 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BajiAdminSneaker.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="BajiAdminSneaker.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Baji Admin Sneaker — Dashboard CRUD"
+        Background="#FFF8E7"
+        WindowStartupLocation="CenterScreen"
+        Loaded="OnWindowLoaded">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="24">
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="#1C293C" BorderBrush="#1C293C" BorderThickness="3" Padding="20,16" Margin="0,0,0,24" BoxShadow="6 6 0 0 #FDC800">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <TextBlock Text="👟" FontSize="32" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="BAJI ADMIN SNEAKER" FontSize="26" FontWeight="Black" Foreground="#FFFFFF" LetterSpacing="2"/>
+                    <TextBlock Text="Aplikasi Desktop CRUD Manajemen Sneaker — Avalonia MVVM .NET 10" FontSize="12" Foreground="#FDC800" FontWeight="SemiBold"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN BODY: 2 COLUMNS -->
+        <Grid Grid.Row="1" ColumnDefinitions="400, *">
+            
+            <!-- LEFT COLUMN: INPUT FORM -->
+            <Border Grid.Column="0" Classes="neo-card" Margin="0,0,24,0" Background="#FFFFFF">
+                <Grid RowDefinitions="Auto, *, Auto">
+                    <TextBlock Grid.Row="0" Text="📋 FORM DATA SNEAKER" FontSize="18" FontWeight="Black" Foreground="#1C293C" Margin="0,0,0,20"/>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="14">
+                            <!-- Kode -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="KODE SNEAKER (PK)" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                                <TextBox Classes="neo" Text="{Binding InputKode}" IsReadOnly="True" PlaceholderText="Auto (Klik Tambah Baru)" Background="#F3F4F6"/>
+                            </StackPanel>
+
+                            <!-- Nama Model -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="NAMA MODEL" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                                <TextBox Classes="neo" Text="{Binding InputNama}" PlaceholderText="Contoh: Air Jordan 1 Retro High"/>
+                            </StackPanel>
+
+                            <!-- Merek -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="MEREK" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                                <ComboBox Classes="neo" ItemsSource="{Binding Mereks}" SelectedItem="{Binding SelectedMerek}" HorizontalAlignment="Stretch" PlaceholderText="-- Pilih Merek --"/>
+                            </StackPanel>
+
+                            <!-- Harga -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="HARGA (IDR)" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                                <TextBox Classes="neo" Text="{Binding InputHarga}" PlaceholderText="Contoh: 2500000"/>
+                            </StackPanel>
+
+                            <!-- Stok -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="STOK (UNIT)" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                                <TextBox Classes="neo" Text="{Binding InputStok}" PlaceholderText="Contoh: 15"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- BUTTONS -->
+                    <StackPanel Grid.Row="2" Spacing="10" Margin="0,20,0,0">
+                        <Grid ColumnDefinitions="*, *">
+                            <Button Grid.Column="0" Classes="neo" Content="✨ TAMBAH BARU" Command="{Binding AddNewCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Classes="neo" Content="🧹 BERSIHKAN" Command="{Binding ClearFormCommand}" Background="#E5E7EB" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*, *">
+                            <Button Grid.Column="0" Classes="neo-blue" Content="💾 SIMPAN" Command="{Binding SaveCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Classes="neo-red" Content="🗑️ HAPUS" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- RIGHT COLUMN: DATA GRID & SEARCH -->
+            <Border Grid.Column="1" Classes="neo-card" Background="#FFFFFF">
+                <Grid RowDefinitions="Auto, *">
+                    <!-- SEARCH & REFRESH BAR -->
+                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,16">
+                        <TextBox Grid.Column="0" Classes="neo" Text="{Binding SearchText}" PlaceholderText="🔍 Cari berdasarkan Nama Model, Kode, atau Merek..." Margin="0,0,12,0"/>
+                        <Button Grid.Column="1" Classes="neo" Content="🔄 REFRESH" Command="{Binding LoadDataCommand}"/>
+                    </Grid>
+
+                    <!-- DATA GRID -->
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding Sneakers}" SelectedItem="{Binding SelectedSneaker}" 
+                              AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
+                              BorderBrush="#1C293C" BorderThickness="3">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="KODE" Binding="{Binding KodeSneaker}" Width="100"/>
+                            <DataGridTextColumn Header="NAMA MODEL" Binding="{Binding NamaModel}" Width="*"/>
+                            <DataGridTextColumn Header="MEREK" Binding="{Binding NamaMerek}" Width="140"/>
+                            <DataGridTextColumn Header="HARGA (RP)" Binding="{Binding Harga, StringFormat='N2'}" Width="150"/>
+                            <DataGridTextColumn Header="STOK" Binding="{Binding Stok}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- STATUS BAR -->
+        <Border Grid.Row="2" Background="#1C293C" BorderBrush="#1C293C" BorderThickness="3" Padding="16,10" Margin="0,24,0,0">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="INFO:" FontWeight="Bold" Foreground="#FDC800"/>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#FFFFFF" FontWeight="Medium"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsLoading}">
+                    <TextBlock Text="⏳ Memuat..." Foreground="#FDC800" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

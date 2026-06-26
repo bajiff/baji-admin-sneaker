@@ -1,0 +1,15 @@
+## .NET Core / Avalonia
+[Bb]in/
+[Oo]bj/
+
+## IDE & User Files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## OS Files
+.DS_Store
+Thumbs.db

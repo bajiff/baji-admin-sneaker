@@ -1,0 +1,96 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Styles.Resources>
+        <SolidColorBrush x:Key="NeoYellow">#FDC800</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoBlack">#1C293C</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoWhite">#FFFFFF</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoRed">#FF4A4A</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoBlue">#3B82F6</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoGreen">#10B981</SolidColorBrush>
+        <SolidColorBrush x:Key="NeoGray">#E5E7EB</SolidColorBrush>
+    </Styles.Resources>
+
+    <!-- General Button Style Neobrutalism -->
+    <Style Selector="Button.neo">
+        <Setter Property="Background" Value="{DynamicResource NeoYellow}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.neo:pointerover">
+        <Setter Property="Background" Value="#FFE066"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="RenderTransform" Value="translate(-2px, -2px)"/>
+    </Style>
+
+    <Style Selector="Button.neo:pressed">
+        <Setter Property="RenderTransform" Value="translate(2px, 2px)"/>
+    </Style>
+
+    <!-- Red Button (Hapus) -->
+    <Style Selector="Button.neo-red">
+        <Setter Property="Background" Value="{DynamicResource NeoRed}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.neo-red:pointerover">
+        <Setter Property="Background" Value="#FF6B6B"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="RenderTransform" Value="translate(-2px, -2px)"/>
+    </Style>
+
+    <!-- Blue Button (Simpan) -->
+    <Style Selector="Button.neo-blue">
+        <Setter Property="Background" Value="{DynamicResource NeoBlue}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style Selector="Button.neo-blue:pointerover">
+        <Setter Property="Background" Value="#60A5FA"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="RenderTransform" Value="translate(-2px, -2px)"/>
+    </Style>
+
+    <!-- TextBox & ComboBox Neobrutalism -->
+    <Style Selector="TextBox.neo, ComboBox.neo">
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="Background" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="Foreground" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="MinHeight" Value="40"/>
+    </Style>
+
+    <!-- Card Container Neobrutalism -->
+    <Style Selector="Border.neo-card">
+        <Setter Property="Background" Value="{DynamicResource NeoWhite}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource NeoBlack}"/>
+        <Setter Property="BorderThickness" Value="3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="Padding" Value="20"/>
+        <Setter Property="BoxShadow" Value="5 5 0 0 #1C293C"/>
+    </Style>
+</Styles>
