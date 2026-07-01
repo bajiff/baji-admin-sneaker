@@ -73,12 +73,12 @@
                     <!-- BUTTONS -->
                     <StackPanel Grid.Row="2" Spacing="10" Margin="0,20,0,0">
                         <Grid ColumnDefinitions="*, *">
-                            <Button Grid.Column="0" Classes="neo" Content="✨ TAMBAH BARU" Command="{Binding AddNewCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
-                            <Button Grid.Column="1" Classes="neo" Content="🧹 BERSIHKAN" Command="{Binding ClearFormCommand}" Background="#E5E7EB" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                            <Button Grid.Column="0" Classes="neo" Content="TAMBAH BARU" Command="{Binding AddNewCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Classes="neo" Content="BERSIHKAN" Command="{Binding ClearFormCommand}" Background="#E5E7EB" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
                         </Grid>
                         <Grid ColumnDefinitions="*, *">
-                            <Button Grid.Column="0" Classes="neo-blue" Content="💾 SIMPAN" Command="{Binding SaveCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
-                            <Button Grid.Column="1" Classes="neo-red" Content="🗑️ HAPUS" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                            <Button Grid.Column="0" Classes="neo-blue" Content="SIMPAN" Command="{Binding SaveCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                            <Button Grid.Column="1" Classes="neo-red" Content="HAPUS" Command="{Binding DeleteCommand}" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
                         </Grid>
                     </StackPanel>
                 </Grid>

@@ -62,7 +62,10 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     public async Task AddNewAsync()
     {
-        ClearFormInputs();
+        if (IsEditMode)
+        {
+            ClearFormInputs();
+        }
         IsEditMode = false;
         IsLoading = true;
         StatusMessage = "Membuat kode baru...";
@@ -112,8 +115,15 @@ public partial class MainWindowViewModel : ViewModelBase
 
         if (string.IsNullOrWhiteSpace(InputKode))
         {
-            StatusMessage = "Validasi Gagal: Kode sneaker kosong. Klik 'Tambah Baru' terlebih dahulu.";
-            return;
+            try
+            {
+                InputKode = await DatabaseHelper.GenerateKodeAsync();
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = $"Gagal generate kode otomatis: {ex.Message}";
+                return;
+            }
         }
 
         IsLoading = true;
@@ -130,20 +140,22 @@ public partial class MainWindowViewModel : ViewModelBase
 
         try
         {
+            string successMsg;
             if (IsEditMode)
             {
                 await DatabaseHelper.UpdateSneakerAsync(sneaker);
-                StatusMessage = $"Data {sneaker.NamaModel} berhasil diperbarui.";
+                successMsg = $"Data {sneaker.NamaModel} berhasil diperbarui.";
             }
             else
             {
                 await DatabaseHelper.InsertSneakerAsync(sneaker);
-                StatusMessage = $"Data {sneaker.NamaModel} berhasil disimpan.";
+                successMsg = $"Data {sneaker.NamaModel} berhasil disimpan.";
             }
 
             await LoadDataAsync();
             ClearFormInputs();
             IsEditMode = false;
+            StatusMessage = successMsg;
         }
         catch (Exception ex)
         {
@@ -177,10 +189,11 @@ public partial class MainWindowViewModel : ViewModelBase
         try
         {
             await DatabaseHelper.DeleteSneakerAsync(SelectedSneaker.KodeSneaker);
-            StatusMessage = $"Data {SelectedSneaker.NamaModel} berhasil dihapus.";
+            string successMsg = $"Data {SelectedSneaker.NamaModel} berhasil dihapus.";
             await LoadDataAsync();
             ClearFormInputs();
             IsEditMode = false;
+            StatusMessage = successMsg;
         }
         catch (Exception ex)
         {
