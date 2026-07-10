@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BajiAdminSneaker.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="520"
+        x:Class="BajiAdminSneaker.Views.LoginWindow"
+        x:DataType="vm:LoginViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Baji Admin Sneaker — Login"
+        Background="#FFF8E7"
+        Width="500" Height="520"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:LoginViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="32">
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="#1C293C" BorderBrush="#1C293C" BorderThickness="3" Padding="20,16" Margin="0,0,0,24" BoxShadow="6 6 0 0 #FDC800">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="👟 BAJI ADMIN SNEAKER" FontSize="24" FontWeight="Black" Foreground="#FFFFFF" HorizontalAlignment="Center" LetterSpacing="2"/>
+                <TextBlock Text="Sistem Manajemen Inventaris Sneaker" FontSize="12" Foreground="#FDC800" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- LOGIN FORM -->
+        <Border Grid.Row="1" Classes="neo-card" Background="#FFFFFF">
+            <StackPanel Spacing="18" VerticalAlignment="Center">
+                <TextBlock Text="🔐 LOGIN" FontSize="20" FontWeight="Black" Foreground="#1C293C" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+                <!-- Username -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="USERNAME" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                    <TextBox Classes="neo" Text="{Binding InputUsername}" PlaceholderText="Masukkan username"/>
+                </StackPanel>
+
+                <!-- Password -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="PASSWORD" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                    <TextBox Classes="neo" Text="{Binding InputPassword}" PasswordChar="●" PlaceholderText="Masukkan password"/>
+                </StackPanel>
+
+                <!-- Login Button -->
+                <Button Classes="neo-blue" Content="MASUK" Command="{Binding LoginCommand}" HorizontalAlignment="Stretch" Margin="0,8,0,0" FontSize="16"/>
+            </StackPanel>
+        </Border>
+
+        <!-- STATUS BAR -->
+        <Border Grid.Row="2" Background="#1C293C" BorderBrush="#1C293C" BorderThickness="3" Padding="16,10" Margin="0,24,0,0">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="INFO:" FontWeight="Bold" Foreground="#FDC800"/>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#FFFFFF" FontWeight="Medium"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsLoading}">
+                    <TextBlock Text="⏳ Memuat..." Foreground="#FDC800" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BajiAdminSneaker.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="BajiAdminSneaker.Views.TransaksiView"
+             x:DataType="vm:TransaksiViewModel">
+
+    <Grid ColumnDefinitions="380, *">
+        <!-- LEFT: Form Tambah Item -->
+        <Border Grid.Column="0" Classes="neo-card" Background="#FFFFFF" Margin="0,0,16,0">
+            <Grid RowDefinitions="Auto, *, Auto">
+                <TextBlock Grid.Row="0" Text="🛒 FORM TRANSAKSI" FontSize="18" FontWeight="Black" Foreground="#1C293C" Margin="0,0,0,16"/>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="14">
+                        <!-- Pilih Sneaker -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="PILIH SNEAKER" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                            <ComboBox Classes="neo" ItemsSource="{Binding AvailableSneakers}" SelectedItem="{Binding SelectedSneaker}" HorizontalAlignment="Stretch" PlaceholderText="-- Pilih Sneaker --">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding NamaModel}"/>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Info Sneaker Terpilih -->
+                        <Border Background="#F3F4F6" BorderBrush="#1C293C" BorderThickness="2" Padding="12" IsVisible="{Binding SelectedSneaker, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <StackPanel Spacing="4">
+                                <TextBlock FontSize="12" Foreground="#6B7280">
+                                    <Run Text="Kode: "/><Run Text="{Binding SelectedSneaker.KodeSneaker}" FontWeight="Bold"/>
+                                </TextBlock>
+                                <TextBlock FontSize="12" Foreground="#6B7280">
+                                    <Run Text="Harga: Rp "/><Run Text="{Binding SelectedSneaker.Harga, StringFormat='N2'}" FontWeight="Bold"/>
+                                </TextBlock>
+                                <TextBlock FontSize="12" Foreground="#6B7280">
+                                    <Run Text="Stok: "/><Run Text="{Binding SelectedSneaker.Stok}" FontWeight="Bold"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Jumlah -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="JUMLAH" FontWeight="Bold" FontSize="12" Foreground="#1C293C"/>
+                            <TextBox Classes="neo" Text="{Binding InputJumlah}" PlaceholderText="Contoh: 2"/>
+                        </StackPanel>
+
+                        <Button Classes="neo" Content="TAMBAH KE KERANJANG" Command="{Binding AddToCartCommand}" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Total & Simpan -->
+                <StackPanel Grid.Row="2" Spacing="10" Margin="0,16,0,0">
+                    <Border Background="#1C293C" Padding="14">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                            <TextBlock Text="TOTAL:" FontWeight="Bold" Foreground="#FDC800" FontSize="18"/>
+                            <TextBlock Text="{Binding TotalHarga, StringFormat='Rp {0:N2}'}" FontWeight="Black" Foreground="#FFFFFF" FontSize="18"/>
+                        </StackPanel>
+                    </Border>
+                    <Grid ColumnDefinitions="*, *">
+                        <Button Grid.Column="0" Classes="neo-blue" Content="SIMPAN" Command="{Binding SaveTransaksiCommand}" HorizontalAlignment="Stretch" Margin="0,0,5,0"/>
+                        <Button Grid.Column="1" Classes="neo" Content="BERSIHKAN" Command="{Binding ClearCartCommand}" Background="#E5E7EB" HorizontalAlignment="Stretch" Margin="5,0,0,0"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- RIGHT: Keranjang -->
+        <Border Grid.Column="1" Classes="neo-card" Background="#FFFFFF">
+            <Grid RowDefinitions="Auto, *">
+                <TextBlock Grid.Row="0" Text="📦 KERANJANG BELANJA" FontSize="18" FontWeight="Black" Foreground="#1C293C" Margin="0,0,0,16"/>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding CartItems}" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="All" BorderBrush="#1C293C" BorderThickness="3">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="SNEAKER" Binding="{Binding NamaModel, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="QTY" Binding="{Binding Jumlah, Mode=OneWay}" Width="60"/>
+                        <DataGridTextColumn Header="HARGA" Binding="{Binding HargaSatuan, Mode=OneWay, StringFormat='N2'}" Width="130"/>
+                        <DataGridTextColumn Header="SUBTOTAL" Binding="{Binding Subtotal, Mode=OneWay, StringFormat='N2'}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

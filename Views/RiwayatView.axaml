@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BajiAdminSneaker.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="BajiAdminSneaker.Views.RiwayatView"
+             x:DataType="vm:RiwayatViewModel">
+
+    <Grid RowDefinitions="*, Auto, *">
+        <!-- TOP: Daftar Transaksi -->
+        <Border Grid.Row="0" Classes="neo-card" Background="#FFFFFF" Margin="0,0,0,8">
+            <Grid RowDefinitions="Auto, *">
+                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,12">
+                    <TextBlock Text="📜 RIWAYAT TRANSAKSI" FontSize="18" FontWeight="Black" Foreground="#1C293C"/>
+                    <Button Grid.Column="1" Classes="neo" Content="🔄 REFRESH" Command="{Binding LoadDataCommand}"/>
+                </Grid>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding TransaksiList}" SelectedItem="{Binding SelectedTransaksi}"
+                          AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
+                          BorderBrush="#1C293C" BorderThickness="3">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="KODE" Binding="{Binding KodeTransaksi, Mode=OneWay}" Width="100"/>
+                        <DataGridTextColumn Header="TANGGAL" Binding="{Binding TanggalTransaksi, Mode=OneWay, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="160"/>
+                        <DataGridTextColumn Header="KASIR" Binding="{Binding NamaKasir, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="TOTAL (RP)" Binding="{Binding TotalHarga, Mode=OneWay, StringFormat='N2'}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- SEPARATOR -->
+        <TextBlock Grid.Row="1" Text="👇 Klik transaksi di atas untuk melihat detail" FontSize="12" Foreground="#6B7280" HorizontalAlignment="Center" Margin="0,4"/>
+
+        <!-- BOTTOM: Detail Transaksi -->
+        <Border Grid.Row="2" Classes="neo-card" Background="#FFFFFF" Margin="0,8,0,0">
+            <Grid RowDefinitions="Auto, *">
+                <TextBlock Grid.Row="0" Text="📋 DETAIL ITEM TRANSAKSI" FontSize="16" FontWeight="Black" Foreground="#1C293C" Margin="0,0,0,12"/>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding DetailList}" AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="All" BorderBrush="#1C293C" BorderThickness="3">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="KODE SNEAKER" Binding="{Binding KodeSneaker, Mode=OneWay}" Width="120"/>
+                        <DataGridTextColumn Header="NAMA MODEL" Binding="{Binding NamaModel, Mode=OneWay}" Width="*"/>
+                        <DataGridTextColumn Header="QTY" Binding="{Binding Jumlah, Mode=OneWay}" Width="60"/>
+                        <DataGridTextColumn Header="HARGA SATUAN" Binding="{Binding HargaSatuan, Mode=OneWay, StringFormat='N2'}" Width="140"/>
+                        <DataGridTextColumn Header="SUBTOTAL" Binding="{Binding Subtotal, Mode=OneWay, StringFormat='N2'}" Width="140"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

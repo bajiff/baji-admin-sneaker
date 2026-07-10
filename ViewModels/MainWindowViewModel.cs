@@ -11,6 +11,28 @@ namespace BajiAdminSneaker.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
+    // =============================================
+    // Navigation & Role Properties
+    // =============================================
+    [ObservableProperty] private int _selectedMenu;
+    [ObservableProperty] private bool _isAdmin;
+    [ObservableProperty] private string _userDisplayName = string.Empty;
+    [ObservableProperty] private bool _isSneakerReadOnly;
+
+    // Sub-ViewModels
+    [ObservableProperty] private TransaksiViewModel? _transaksiVM;
+    [ObservableProperty] private RiwayatViewModel? _riwayatVM;
+    [ObservableProperty] private UserManagementViewModel? _userManagementVM;
+
+    // Callback untuk logout (dipanggil dari code-behind)
+    public Action? OnLogoutRequested { get; set; }
+    
+    // Callback untuk konfirmasi logout dari UI (Code-Behind)
+    public Func<Task<bool>>? ConfirmLogoutCallback { get; set; }
+
+    // =============================================
+    // Sneaker CRUD Properties (EXISTING — TIDAK DIUBAH)
+    // =============================================
     [ObservableProperty] private string _inputKode = string.Empty;
     [ObservableProperty] private string _inputNama = string.Empty;
     [ObservableProperty] private string _inputHarga = string.Empty;
@@ -29,6 +51,65 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Callback untuk memanggil dialog konfirmasi dari UI (Code-Behind)
     public Func<string, Task<bool>>? ConfirmDeleteCallback { get; set; }
+
+    public void InitializeSession()
+    {
+        var user = SessionManager.CurrentUser;
+        if (user == null) return;
+
+        IsAdmin = user.IsAdmin;
+        IsSneakerReadOnly = !IsAdmin;
+        UserDisplayName = user.NamaLengkap;
+
+        // Initialize sub-VMs
+        TransaksiVM = new TransaksiViewModel();
+        RiwayatVM = new RiwayatViewModel();
+
+        if (IsAdmin)
+        {
+            UserManagementVM = new UserManagementViewModel();
+        }
+    }
+
+    [RelayCommand]
+    public async Task LogoutAsync()
+    {
+        if (ConfirmLogoutCallback != null)
+        {
+            bool confirmed = await ConfirmLogoutCallback();
+            if (!confirmed) return;
+        }
+
+        SessionManager.Logout();
+        OnLogoutRequested?.Invoke();
+    }
+
+    [RelayCommand]
+    public void NavigateTo(string menu)
+    {
+        SelectedMenu = menu switch
+        {
+            "sneaker" => 0,
+            "transaksi" => 1,
+            "riwayat" => 2,
+            "user" => 3,
+            _ => 0
+        };
+
+        // Load data sesuai tab yang dipilih
+        switch (SelectedMenu)
+        {
+            case 1:
+                _ = TransaksiVM?.LoadSneakersAsync();
+                break;
+            case 2:
+                _ = RiwayatVM?.LoadDataAsync();
+                break;
+            case 3:
+                _ = UserManagementVM?.LoadDataAsync();
+                break;
+        }
+    }
 
     [RelayCommand]
     public async Task LoadDataAsync()
@@ -211,6 +292,26 @@ public partial class MainWindowViewModel : ViewModelBase
         StatusMessage = "Form dibersihkan.";
     }
 
+    [RelayCommand]
+    public void Edit(Sneaker? sneaker = null)
+    {
+        var target = sneaker ?? SelectedSneaker;
+        if (target == null)
+        {
+            StatusMessage = "Pilih data sneaker di tabel terlebih dahulu untuk diedit.";
+            return;
+        }
+
+        SelectedSneaker = target;
+        InputKode = target.KodeSneaker;
+        InputNama = target.NamaModel;
+        InputHarga = target.Harga.ToString("G");
+        InputStok = target.Stok.ToString();
+        SelectedMerek = Mereks.FirstOrDefault(m => m.IdMerek == target.IdMerek);
+        IsEditMode = true;
+        StatusMessage = $"Mode Edit: {target.NamaModel}";
+    }
+
     private void ClearFormInputs()
     {
         InputKode = string.Empty;
@@ -242,13 +343,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (value != null)
         {
-            InputKode = value.KodeSneaker;
-            InputNama = value.NamaModel;
-            InputHarga = value.Harga.ToString("G");
-            InputStok = value.Stok.ToString();
-            SelectedMerek = Mereks.FirstOrDefault(m => m.IdMerek == value.IdMerek);
-            IsEditMode = true;
-            StatusMessage = $"Mode Edit: {value.NamaModel}";
+            Edit(value);
         }
     }
 }
